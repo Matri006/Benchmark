@@ -8,6 +8,8 @@ import java.util.Random;
 import java.util.UUID;
 
 public class CreatorUtils {
+    private static final Random random = new Random();
+
     public static <T> T create(Class<T> clazz, int depth) {
         if (depth > 3) return null;
         try {
@@ -26,7 +28,6 @@ public class CreatorUtils {
     }
 
     private static Object generateValue(Class<?> type, int depth) {
-        Random random = new Random();
         if (type == String.class) {
             return UUID.randomUUID().toString();
         }

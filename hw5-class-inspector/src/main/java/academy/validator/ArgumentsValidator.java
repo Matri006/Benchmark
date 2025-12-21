@@ -3,8 +3,8 @@ package academy.validator;
 import academy.exceptions.IncorrectUsageException;
 
 public class ArgumentsValidator {
-    private static String className;
-    private static String outputFormat;
+    private String className;
+    private String outputFormat;
 
     private enum outputFormats {
         TEXT,
@@ -16,13 +16,13 @@ public class ArgumentsValidator {
         this.outputFormat = outputFormat;
     }
 
-    public static void validate() {
+    public void validate() {
         if (!validateFormat() || !validateClassName()) {
             System.exit(new IncorrectUsageException("Validation error").getExitCode());
         }
     }
 
-    private static boolean validateFormat() {
+    private boolean validateFormat() {
         if (outputFormat == null) return false;
         try {
             outputFormats.valueOf(outputFormat.toUpperCase());
@@ -32,7 +32,7 @@ public class ArgumentsValidator {
         }
     }
 
-    private static boolean validateClassName() throws IncorrectUsageException {
+    private boolean validateClassName() throws IncorrectUsageException {
         if (className == null || className.trim().isEmpty()) {
             return false;
         }
@@ -43,7 +43,7 @@ public class ArgumentsValidator {
 
     private static void validateClassExists(String className) throws IncorrectUsageException {
         try {
-            Class<?> clazz = Class.forName(className);
+            Class.forName(className);
         } catch (ClassNotFoundException e) {
             throw new IncorrectUsageException(String.format("Class not found: + ", className), e);
         } catch (NoClassDefFoundError e) {
