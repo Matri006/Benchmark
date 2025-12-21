@@ -8,9 +8,9 @@ import java.util.Random;
 import java.util.UUID;
 
 public class CreatorUtils {
-    public static <T> T create(Class<T> clazz, int depth){
-        if(depth > 3) return null;
-        try{
+    public static <T> T create(Class<T> clazz, int depth) {
+        if (depth > 3) return null;
+        try {
             Constructor<T> constructor = clazz.getDeclaredConstructor();
             constructor.setAccessible(true);
             T instance = constructor.newInstance();
@@ -24,18 +24,19 @@ public class CreatorUtils {
             throw new RuntimeException(e);
         }
     }
+
     private static Object generateValue(Class<?> type, int depth) {
         Random random = new Random();
-        if(type == String.class) {
+        if (type == String.class) {
             return UUID.randomUUID().toString();
         }
-        if(type == int.class || type == Integer.class){
+        if (type == int.class || type == Integer.class) {
             return random.nextInt(100);
         }
-        if(type == boolean.class || type == Boolean.class){
+        if (type == boolean.class || type == Boolean.class) {
             return random.nextBoolean();
         }
-        if(type == double.class || type == Double.class){
+        if (type == double.class || type == Double.class) {
             return random.nextDouble();
         }
         if (List.class.isAssignableFrom(type)) {

@@ -14,7 +14,8 @@ import java.util.List;
 import java.util.Map;
 
 public class JsonClassInspectorUtils {
-    public JsonClassInspectorUtils(){}
+    public JsonClassInspectorUtils() {}
+
     public static String inspect(Class<?> clazz) throws JsonProcessingException {
         Map<String, Object> res = new LinkedHashMap<>();
         getMyClass(res, clazz);
@@ -29,23 +30,26 @@ public class JsonClassInspectorUtils {
         return mapper.writeValueAsString(res);
     }
 
-    private static void getMyClass(Map<String, Object> res, Class<?> clazz){
+    private static void getMyClass(Map<String, Object> res, Class<?> clazz) {
         res.put("class", clazz.getSimpleName());
     }
-    private static void getMySuperClass(Map<String, Object> res, Class<?> clazz){
+
+    private static void getMySuperClass(Map<String, Object> res, Class<?> clazz) {
         Class<?> superclass = clazz.getSuperclass();
         res.put("superclass", superclass != null ? superclass.getSimpleName() : null);
     }
-    private static void getMyInterfaces(Map<String, Object> res, Class<?> clazz){
+
+    private static void getMyInterfaces(Map<String, Object> res, Class<?> clazz) {
         List<String> interfaces = new ArrayList<>();
-        for(Class<?> i: clazz.getInterfaces()){
+        for (Class<?> i : clazz.getInterfaces()) {
             interfaces.add(i.getSimpleName());
         }
         res.put("interfaces", interfaces);
     }
-    private static void getMyFields(Map<String, Object> res, Class<?> clazz){
+
+    private static void getMyFields(Map<String, Object> res, Class<?> clazz) {
         List<Map<String, String>> fields = new ArrayList<>();
-        for(Field f: clazz.getDeclaredFields()){
+        for (Field f : clazz.getDeclaredFields()) {
             Map<String, String> field = new LinkedHashMap<>();
             field.put("access", Modifier.toString(f.getModifiers()));
             field.put("name", f.getName());
@@ -54,7 +58,8 @@ public class JsonClassInspectorUtils {
         }
         res.put("fields", fields);
     }
-    private static void getMyMethods(Map<String, Object> res, Class<?> clazz){
+
+    private static void getMyMethods(Map<String, Object> res, Class<?> clazz) {
         List<Map<String, Object>> methods = new ArrayList<>();
         for (Method method : clazz.getDeclaredMethods()) {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -70,18 +75,20 @@ public class JsonClassInspectorUtils {
         }
         res.put("methods", methods);
     }
-    private static void getMyAnnotations(Map<String, Object> res, Class<?> clazz){
+
+    private static void getMyAnnotations(Map<String, Object> res, Class<?> clazz) {
         List<String> annotations = new ArrayList<>();
-        for(Annotation a: clazz.getAnnotations()){
+        for (Annotation a : clazz.getAnnotations()) {
             annotations.add(a.annotationType().getSimpleName());
         }
         res.put("annotations", annotations);
     }
-    private static void getMyHierarchy(Map<String, Object> res, Class<?> clazz){
+
+    private static void getMyHierarchy(Map<String, Object> res, Class<?> clazz) {
         res.put("hierarchy", buildHierarchyJson(clazz));
     }
 
-    private static Map<String, Object> buildHierarchyJson(Class<?> clazz){
+    private static Map<String, Object> buildHierarchyJson(Class<?> clazz) {
         List<Class<?>> hierarchy = new ArrayList<>();
         Class<?> current = clazz;
         while (current != null && current != Object.class) {

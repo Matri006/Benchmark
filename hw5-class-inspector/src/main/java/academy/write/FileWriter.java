@@ -8,7 +8,8 @@ import java.nio.file.Path;
 
 public class FileWriter {
     private static final String OUTPUT_FILE = "result";
-    public static void write(String outputFormat, String result){
+
+    public static void write(String outputFormat, String result) {
         String extension = getExtension(outputFormat);
         Path path = Path.of(OUTPUT_FILE + extension);
         try (Writer writer = Files.newBufferedWriter(path)) {
@@ -17,6 +18,7 @@ public class FileWriter {
             System.exit(new UnexpectedErrorException("Failed to write to file " + path.toString()).getExitCode());
         }
     }
+
     private static String getExtension(String format) {
         if ("TEXT".equalsIgnoreCase(format)) {
             return ".txt";

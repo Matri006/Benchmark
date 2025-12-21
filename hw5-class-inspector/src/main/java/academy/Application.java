@@ -11,13 +11,15 @@ import picocli.CommandLine.Option;
 
 @Command(name = "ClassInspector", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Runnable {
-    @Option(names = {"--class", "-c"},
-    required = true,
-    description = "Class name")
+    @Option(
+            names = {"--class", "-c"},
+            required = true,
+            description = "Class name")
     private String className;
-    @Option(names = {"--format", "-f"},
-        description = "Output format"
-    )
+
+    @Option(
+            names = {"--format", "-f"},
+            description = "Output format")
     private String outputFormat;
 
     public static void main(String[] args) {
