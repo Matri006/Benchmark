@@ -1,5 +1,7 @@
 package academy;
 
+import academy.validator.ArgumentsValidator;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -22,6 +24,16 @@ public class Application implements Runnable {
 
     @Override
     public void run() {
-        // реализуйте логику по запуску
+        try {
+            ArgumentsValidator validator = new ArgumentsValidator(className, outputFormat);
+            validator.validate();
+            Class<?> clazz = Class.forName(className);
+            String result = ClassInspector.inspect(clazz, outputFormat);
+            System.out.println(result);
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
