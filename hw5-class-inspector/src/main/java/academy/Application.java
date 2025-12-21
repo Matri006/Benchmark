@@ -1,6 +1,8 @@
 package academy;
 
+import academy.exceptions.UnexpectedErrorException;
 import academy.validator.ArgumentsValidator;
+import academy.write.FileWriter;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -29,11 +31,11 @@ public class Application implements Runnable {
             validator.validate();
             Class<?> clazz = Class.forName(className);
             String result = ClassInspector.inspect(clazz, outputFormat);
-            System.out.println(result);
+            FileWriter.write(outputFormat, result);
         } catch (ClassNotFoundException e) {
-            throw new RuntimeException(e);
+            System.exit(new UnexpectedErrorException("Class not found: " + className).getExitCode());
         } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
+            System.exit(new UnexpectedErrorException("Failed to inspect").getExitCode());
         }
     }
 }
