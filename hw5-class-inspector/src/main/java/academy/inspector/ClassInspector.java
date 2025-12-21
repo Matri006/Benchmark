@@ -1,4 +1,4 @@
-package academy;
+package academy.inspector;
 
 import academy.utils.CreatorUtils;
 import academy.utils.JsonClassInspectorUtils;

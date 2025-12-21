@@ -1,6 +1,7 @@
 package academy;
 
 import academy.exceptions.UnexpectedErrorException;
+import academy.inspector.ClassInspector;
 import academy.validator.ArgumentsValidator;
 import academy.write.FileWriter;
 import com.fasterxml.jackson.core.JsonProcessingException;
