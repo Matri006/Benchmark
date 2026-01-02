@@ -48,25 +48,26 @@ public class MethodCallBenchmark {
     }
 
     @Benchmark
-    public void Test1(Blackhole blackhole) {
+    public void directMethodCall(Blackhole blackhole) {
         String res = student.name();
         blackhole.consume(res);
     }
 
     @Benchmark
-    public void Test2(Blackhole blackhole) throws InvocationTargetException, IllegalAccessException {
+    public void reflectionMethodInvocation(Blackhole blackhole)
+            throws InvocationTargetException, IllegalAccessException {
         String res = (String) reflection.invoke(student);
         blackhole.consume(res);
     }
 
     @Benchmark
-    public void Test3(Blackhole blackhole) throws Throwable {
+    public void methodHandleInvocation(Blackhole blackhole) throws Throwable {
         String result = (String) handle.invoke(student);
         blackhole.consume(result);
     }
 
     @Benchmark
-    public void Test4(Blackhole blackhole) {
+    public void lambdaFunctionCall(Blackhole blackhole) {
         String result = lambda.apply(student);
         blackhole.consume(result);
     }

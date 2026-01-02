@@ -37,28 +37,18 @@ public class ArgumentsValidator {
             return false;
         }
         String trimmedClassName = className.trim();
-        validateClassExists(trimmedClassName);
+        if (!validateClassExists(trimmedClassName)) {
+            return false;
+        }
         return true;
     }
 
-    private static void validateClassExists(String className) throws IncorrectUsageException {
+    private boolean validateClassExists(String className) throws IncorrectUsageException {
         try {
             Class.forName(className);
-        } catch (ClassNotFoundException e) {
-            throw new IncorrectUsageException(String.format("Class not found: + ", className), e);
-        } catch (NoClassDefFoundError e) {
-            throw new IncorrectUsageException(
-                    String.format("Class '%s' found but has unresolved dependencies: %s", className, e.getMessage()),
-                    e);
-        } catch (ExceptionInInitializerError e) {
-            throw new IncorrectUsageException(
-                    String.format(
-                            "Class '%s' failed to initialize: %s",
-                            className, e.getException().getMessage()),
-                    e.getException());
         } catch (Throwable e) {
-            throw new IncorrectUsageException(
-                    String.format("Error loading class '%s': %s", className, e.getMessage()), e);
+            return false;
         }
+        return true;
     }
 }

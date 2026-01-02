@@ -7,10 +7,10 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 
 public class ClassInspector {
     public static String inspect(Class<?> clazz, String format) throws JsonProcessingException {
-        if ("TEXT".equalsIgnoreCase(format)) {
+        if (format.equalsIgnoreCase(Format.TEXT.name())) {
             return TextClassInspectorUtils.inspect(clazz);
         }
-        if ("JSON".equalsIgnoreCase(format)) {
+        if (format.equalsIgnoreCase(Format.JSON.name())) {
             return JsonClassInspectorUtils.inspect(clazz);
         }
         throw new IllegalArgumentException("Unknown format: " + format);

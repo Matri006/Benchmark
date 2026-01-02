@@ -1,5 +1,6 @@
 package academy.utils;
 
+import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -28,6 +29,17 @@ public class CreatorUtils {
     }
 
     private static Object generateValue(Class<?> type, int depth) {
+        if (type.isArray()) {
+            Class<?> componentType = type.getComponentType();
+            int length = random.nextInt(3) + 1;
+            Object array = Array.newInstance(componentType, length);
+
+            for (int i = 0; i < length; i++) {
+                Object value = generateValue(componentType, depth + 1);
+                Array.set(array, i, value);
+            }
+            return array;
+        }
         if (type == String.class) {
             return UUID.randomUUID().toString();
         }
